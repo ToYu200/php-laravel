@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MainController;
+use App\Http\Controllers\AuthController;
 
 /*
 |--------------------------------------------------------------------------
@@ -31,3 +32,7 @@ Route::get('/contacts', function () {
 })->name('contacts');
 
 Route::get('/gallery/{id}', [MainController::class, 'gallery'])->name('gallery');
+
+// Signin routes
+Route::get('/signin', [AuthController::class, 'create'])->name('signin.create');
+Route::post('/signin', [AuthController::class, 'registration'])->name('signin.register');
