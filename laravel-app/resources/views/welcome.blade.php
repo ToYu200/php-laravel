@@ -37,6 +37,40 @@
             @endif
 
             <div class="max-w-6xl mx-auto sm:px-6 lg:px-8">
+                {{-- Articles from public/articles.json --}}
+                @if(!empty($articles))
+                    <div class="mt-6 bg-white dark:bg-gray-800 overflow-hidden shadow sm:rounded-lg">
+                        <div class="p-6">
+                            <h2 class="text-2xl font-semibold text-gray-900 dark:text-white">Статьи</h2>
+                            <div class="overflow-x-auto mt-4">
+                                <table class="min-w-full divide-y divide-gray-200">
+                                    <thead>
+                                        <tr>
+                                            <th class="px-4 py-2 text-left text-sm font-medium text-gray-500">Дата</th>
+                                            <th class="px-4 py-2 text-left text-sm font-medium text-gray-500">Заголовок</th>
+                                            <th class="px-4 py-2 text-left text-sm font-medium text-gray-500">Превью</th>
+                                            <th class="px-4 py-2 text-left text-sm font-medium text-gray-500">Кратко</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="bg-white divide-y divide-gray-200">
+                                    @foreach($articles as $i => $article)
+                                        <tr>
+                                            <td class="px-4 py-3 text-sm text-gray-700">{{ $article['date'] ?? '' }}</td>
+                                            <td class="px-4 py-3 text-sm font-medium text-gray-900">{{ $article['name'] ?? '' }}</td>
+                                            <td class="px-4 py-3">
+                                                <a href="{{ route('gallery', ['id' => $i]) }}">
+                                                    <img src="{{ asset($article['preview_image']) }}" alt="preview" style="max-width:140px; height:auto;" />
+                                                </a>
+                                            </td>
+                                            <td class="px-4 py-3 text-sm text-gray-700">{{ $article['shortDesc'] ?? \Illuminate\Support\Str::limit($article['desc'] ?? '', 100) }}</td>
+                                        </tr>
+                                    @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                @endif
                 <div class="flex justify-center pt-8 sm:justify-start sm:pt-0">
                     <svg viewBox="0 0 651 192" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-16 w-auto text-gray-700 sm:h-20">
                         <g clip-path="url(#clip0)" fill="#EF3B2D">
